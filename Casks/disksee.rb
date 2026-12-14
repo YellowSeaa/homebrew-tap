@@ -7,7 +7,7 @@ cask "disksee" do
   desc "Menu bar monitor for disk activity and swap usage"
   homepage "https://github.com/YellowSeaa/DiskSee"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "DiskSee.app"
 
