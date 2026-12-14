@@ -1,0 +1,44 @@
+name: Cask
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  disksee:
+    runs-on: macos-26-intel
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_ANALYTICS: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      HOMEBREW_DEVELOPER: 1
+      CASK: yellowseaa/tap/disksee
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Load the checked-out tap
+        run: |
+          brew --version
+          brew tap yellowseaa/tap "$GITHUB_WORKSPACE"
+          brew trust --cask "$CASK"
+      - name: Check the cask definition
+        run: brew audit --cask --strict "$CASK"
+      - name: Verify installation and removal
+        run: |
+          apps="$RUNNER_TEMP/Applications"
+          mkdir -p "$apps"
+          brew install --cask --appdir="$apps" "$CASK"
+          app="$apps/DiskSee.app"
+          version=$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")
+          test "$(brew list --cask --versions disksee)" = "disksee $version"
+          codesign --verify --strict --all-architectures "$app"
+          lipo "$app/Contents/MacOS/DiskSee" -verify_arch arm64 x86_64
+          brew uninstall --cask "$CASK"
+          test ! -e "$app"
