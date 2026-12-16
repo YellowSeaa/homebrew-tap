@@ -1,6 +1,6 @@
 cask "disksee" do
-  version "1.2.0"
-  sha256 "87d32331bc9b4734cc5d53e950b115221eb6dafb28624bcdb84354b0796b9e66"
+  version "1.3.0"
+  sha256 "757440c6016242ae269c853de07e16eb465126e5c1b81b9194245d8123362f63"
 
   url "https://github.com/YellowSeaa/DiskSee/releases/download/v#{version}/DiskSee-macOS-universal.zip"
   name "DiskSee"
