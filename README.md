@@ -27,6 +27,8 @@ brew upgrade --cask yellowseaa/tap/disksee
 brew uninstall --cask yellowseaa/tap/disksee
 ```
 
-普通卸载会保留设置和异常记录。A normal uninstall keeps preferences and saved incidents.
+普通卸载会保留设置、异常记录和已保存的本机活动数据。卸载时加上 `--zap` 会一并删除这些数据。
+
+A normal uninstall keeps preferences, incidents and saved activity. Adding `--zap` removes that data as well.
 
 [MIT License](LICENSE)

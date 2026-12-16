@@ -11,7 +11,10 @@ cask "disksee" do
 
   app "DiskSee.app"
 
-  zap trash: "~/Library/Preferences/app.diskseesee.DiskSee.plist"
+  zap trash: [
+    "~/Library/Application Support/app.diskseesee.DiskSee/Activity-v1",
+    "~/Library/Preferences/app.diskseesee.DiskSee.plist",
+  ]
 
   caveats <<~EOS
     DiskSee is ad hoc signed and has not been notarized by Apple.
